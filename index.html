@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Poblado Alto Amazonas - Cajaruro, Utcubamba</title>
+    <!-- Hoja de estilos para Swiper (Slider) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Iconos (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS CSS (DISEÑO UX) -->
+    <style>
+        /* Variables de Colores (Paleta UX) */
+        :root {
+            --verde-esmeralda: #2E7D32;
+            --verde-claro: #E8F5E9;
+            --azul-rio: #1565C0;
+            --terracota: #D84315;
+            --arena: #F5F5DC;
+            --texto-oscuro: #333333;
+            --texto-claro: #ffffff;
+            --fondo-footer: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--verde-esmeralda);
+        }
+
+        /* HEADER STICKY */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 60px; /* Ajusta tamaño del logo */
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            color: var(--verde-esmeralda);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--azul-rio);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--terracota);
+            border-bottom: 2px solid var(--terracota);
+        }
+
+        /* ESTILO DE SECCIONES */
+        .section-page {
+            display: none; /* Ocultar secciones por defecto */
+            padding-top: 90px; /* Espacio para el header fijo */
+            min-height: 100vh;
+            animation: fadeIn 0.5s;
+        }
+
+        .section-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* HERO SLIDER */
+        .hero-slide {
+            width: 100%;
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            text-align: center;
+            color: #fff;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .slide-content h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--terracota);
+            color: #fff;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #bf360c;
+        }
+
+        /* CARDS ACCESO RAPIDO */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid var(--verde-esmeralda);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--azul-rio);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* HISTORIA - TIMELINE */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--verde-claro);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--verde-esmeralda);
+            border: 4px solid var(--azul-rio);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--arena);
+            position: relative;
+            border-radius: 6px;
+        }
+
+        /* AUTORIDADES */
+        .authority-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .authority-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--verde-esmeralda);
+            margin-bottom: 15px;
+        }
+
+        /* FORMULARIO CONSULTAS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 150px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--fondo-footer);
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            margin: 0 10px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .timeline::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item.right {
+                left: 0;
+            }
+            .timeline-item::after {
+                left: 21px;
+            }
+        }
+        
+        /* Utilidades */
+        .mt-4 { margin-top: 2rem; }
+        .text-center { text-align: center; }
+        .bg-light { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" style="display:flex; align-items:center;">
+                <!-- Reemplaza 'tu-logo.png' con tu imagen real -->
+                <img src="https://via.placeholder.com/60x60.png?text=Escudo" alt="Escudo Alto Amazonas">
+                <div class="logo-text">
+                    <span class="logo-title">Centro Poblado Alto Amazonas</span>
+                    <span class="logo-subtitle">Cajaruro, Utcubamba - Amazonas</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="showPage('inicio')" class="active" id="nav-inicio">Inicio</a></li>
+                    <li><a onclick="showPage('historia')" id="nav-historia">Historia</a></li>
+                    <li><a onclick="showPage('turismo')" id="nav-turismo">Turismo</a></li>
+                    <li><a onclick="showPage('autoridades')" id="nav-autoridades">Autoridades</a></li>
+                    <li><a onclick="showPage('noticias')" id="nav-noticias">Noticias</a></li>
+                    <li><a onclick="showPage('ubicacion')" id="nav-ubicacion">Ubicación</a></li>
+                    <li><a onclick="showPage('consultas')" id="nav-consultas">Consultas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PÁGINA: INICIO -->
+    <section id="inicio" class="section-page active">
+        <!-- SLIDER SWIPER -->
+        <div class="swiper hero-slide">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <!-- Reemplaza URL con imagen real -->
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" class="slide-image" alt="Paisaje">
+                    <div class="slide-content">
+                        <h2>Bienvenidos a Alto Amazonas</h2>
+                        <p>Tierra de Progreso y Tradición</p>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <img src="https://images.unsplash.com/photo-1518638150340-f706e86654de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" class="slide-image" alt="Cultura">
+                    <div class="slide-content">
+                        <h2>Cultura y Gente</h2>
+                        <p>Conoce nuestra gente emprendedora</p>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" class="slide-image" alt="Naturaleza">
+                    <div class="slide-content">
+                        <h2>Naturaleza Virgen</h2>
+                        <p>Esperando por ti</p>
+                        <a href="#" onclick="showPage('turismo')" class="btn-primary">Explorar Atractivos</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Flechas de navegación opcionales -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+
+        <!-- BIENVENIDA -->
+        <div class="container text-center">
+            <h2>Raíces Profundas, Futuro Prometedor</h2>
+            <p class="mt-4" style="max-width: 800px; margin: 0 auto;">
+                Ubicado en el corazón del distrito de Cajaruro, provincia de Utcubamba, el Centro Poblado Alto Amazonas es un rincón de la región Amazonas que fusiona la belleza natural de la selva alta con la calidez de su gente. Somos guardianes de una historia rica y promotores de un desarrollo sostenible.
+            </p>
+
+            <!-- ACCESOS RAPIDOS -->
+            <div class="cards-grid mt-4">
+                <div class="card">
+                    <i class="fas fa-scroll"></i>
+                    <h3>Historia</h3>
+                    <p>Descubre nuestros orígenes y fundación.</p>
+                    <a onclick="showPage('historia')" class="btn-primary" style="font-size:0.9rem; padding: 8px 15px;">Ver más</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Turismo</h3>
+                    <p>Lugares increíbles para visitar.</p>
+                    <a onclick="showPage('turismo')" class="btn-primary" style="font-size:0.9rem; padding: 8px 15px;">Explorar</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Noticias</h3>
+                    <p>Mantente informado sobre eventos.</p>
+                    <a onclick="showPage('noticias')" class="btn-primary" style="font-size:0.9rem; padding: 8px 15px;">Leer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: HISTORIA -->
+    <section id="historia" class="section-page">
+        <div class="container">
+            <h2 class="text-center">Nuestra Historia y Patrimonio</h2>
+            <p class="text-center mt-4" style="margin-bottom: 50px;">
+                El Centro Poblado Alto Amazonas nació como un asentamiento vinculado a la actividad agrícola y ganadera de la cuenca del Utcubamba. A lo largo de los años, sus habitantes han trabajado unidos para forjar una comunidad sólida, conservando sus tradiciones festivas y costumbres que reflejan la identidad amazónica.
+            </p>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Año 1950</h4>
+                        <p>Fundación oficial del centro poblado por familias pioneras agricultoras.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Año 1975</h4>
+                        <p>Construcción de la primera escuela y la iglesia central.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Año 2000</h4>
+                        <p>Electrificación y mejora de vías de acceso a la provincia.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Actualidad</h4>
+                        <p>Reconocimiento como centro de importancia turística y agroproductiva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: TURISMO -->
+    <section id="turismo" class="section-page" style="background-color: var(--verde-claro);">
+        <div class="container">
+            <h2 class="text-center">Descubre Alto Amazonas</h2>
+            <p class="text-center mt-4">Un destino perfecto para los amantes del ecoturismo y la aventura.</p>
+
+            <div class="cards-grid mt-4">
+                <!-- Atractivo 1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600" alt="Cascada" style="width:100%; height:200px; object-fit:cover; border-radius:5px;">
+                    <h3 style="margin-top:15px;">Cascada El Saltón</h3>
+                    <p>Hermosa caída de agua ideal para trekking y baños naturales.</p>
+                </div>
+                <!-- Atractivo 2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600" alt="Mirador" style="width:100%; height:200px; object-fit:cover; border-radius:5px;">
+                    <h3 style="margin-top:15px;">Mirador del Valle</h3>
+                    <p>Vista panorámica del valle de Utcubamba y atardeceres mágicos.</p>
+                </div>
+                <!-- Atractivo 3 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600" alt="Gastronomia" style="width:100%; height:200px; object-fit:cover; border-radius:5px;">
+                    <h3 style="margin-top:15px;">Gastronomía Local</h3>
+                    <p>Disfruta del cuy frito, juanes y chicha de higo tradicional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: AUTORIDADES -->
+    <section id="autoridades" class="section-page">
+        <div class="container">
+            <h2 class="text-center">Gobierno Local</h2>
+            
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:30px; margin-top:40px;">
+                <!-- Autoridad Principal -->
+                <div class="authority-card">
+                    <img src="https://via.placeholder.com/150?text=Alcalde" class="authority-img" alt="Teniente Gobernador">
+                    <h3>Juan Pérez García</h3>
+                    <p style="color:var(--terracota); font-weight:bold;">Teniente Gobernador</p>
+                    <p>Período 2023 - 2026</p>
+                    <p style="font-size:0.9rem; margin-top:10px; font-style:italic;">"Trabajando por un Alto Amazonas unido y desarrollado."</p>
+                </div>
+                
+                <!-- Regidor 1 -->
+                <div class="authority-card">
+                    <img src="https://via.placeholder.com/150?text=Regidor" class="authority-img" alt="Regidor">
+                    <h3>Maria López Sánchez</h3>
+                    <p style="color:var(--azul-rio); font-weight:bold;">Regidora - Área Social</p>
+                </div>
+
+                <!-- Regidor 2 -->
+                <div class="authority-card">
+                    <img src="https://via.placeholder.com/150?text=Regidor" class="authority-img" alt="Regidor">
+                    <h3>Carlos Díaz Rojas</h3>
+                    <p style="color:var(--azul-rio); font-weight:bold;">Regidor - Obras Públicas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: NOTICIAS -->
+    <section id="noticias" class="section-page" style="background-color: var(--arena);">
+        <div class="container">
+            <h2 class="text-center">Tablón de Anuncios</h2>
+
+            <div style="display:grid; gap:20px; margin-top:40px;">
+                <!-- Noticia 1 -->
+                <div style="background:#fff; padding:20px; border-radius:8px; display:flex; gap:20px; align-items:center;">
+                    <div style="flex:1;">
+                        <span style="background:var(--verde-esmeralda); color:#fff; padding:5px 10px; border-radius:4px; font-size:0.8rem;">EVENTO</span>
+                        <h3 style="margin-top:10px;">Fiestas Patronales: Programación Oficial 2024</h3>
+                        <p>Conoce el cronograma completo de actividades, serenatas y misas en honor al santo patrón.</p>
+                    </div>
+                </div>
+
+                <!-- Noticia 2 -->
+                <div style="background:#fff; padding:20px; border-radius:8px; display:flex; gap:20px; align-items:center;">
+                    <div style="flex:1;">
+                        <span style="background:var(--azul-rio); color:#fff; padding:5px 10px; border-radius:4px; font-size:0.8rem;">OBRA</span>
+                        <h3 style="margin-top:10px;">Nueva obra de saneamiento finalizada</h3>
+                        <p>Se entrega oficialmente el proyecto de agua potable para el sector norte del centro poblado.</p>
+                    </div>
+                </div>
+
+                <!-- Noticia 3 -->
+                <div style="background:#fff; padding:20px; border-radius:8px; display:flex; gap:20px; align-items:center;">
+                    <div style="flex:1;">
+                        <span style="background:var(--terracota); color:#fff; padding:5px 10px; border-radius:4px; font-size:0.8rem;">AVISO</span>
+                        <h3 style="margin-top:10px;">Convocatoria a faena comunal</h3>
+                        <p>Se invita a todos los pobladores a participar en la limpieza de las vías principales este sábado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: UBICACIÓN -->
+    <section id="ubicacion" class="section-page">
+        <div class="container">
+            <h2 class="text-center">¿Cómo Llegar?</h2>
+            
+            <div class="cards-grid mt-4">
+                <div style="background:#f5f5f5; padding:20px; border-radius:8px;">
+                    <h3>Datos de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Dirección:</strong> Jirón Principal s/n, Alto Amazonas</p>
+                    <p><i class="fas fa-city"></i> <strong>Distrito:</strong> Cajaruro</p>
+                    <p><i class="fas fa-flag"></i> <strong>Región:</strong> Amazonas</p>
+                    <hr style="margin: 15px 0;">
+                    <h4>Indicaciones:</h4>
+                    <p>Desde la ciudad de Bagua Grande, tomar transporte hacia el distrito de Cajaruro. El recorrido toma aproximadamente 30 minutos en vehículo.</p>
+                </div>
+                
+                <!-- Mapa Google -->
+                <div style="border-radius:8px; overflow:hidden; height:300px;">
+                    <!-- Coordenadas aproximadas Cajaruro -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15906.49532998146!2d-78.4541895!3d-5.9537089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91a5a9c8e6b5b3c9%3A0x1e6f8e5d3b1b6d9!2sCajaruro!5e0!3m2!1ses!2spe!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÁGINA: CONSULTAS -->
+    <section id="consultas" class="section-page" style="background-color: var(--verde-claro);">
+        <div class="container" style="max-width: 600px;">
+            <h2 class="text-center">Buzón Ciudadano</h2>
+            <p class="text-center">Envía tus consultas, sugerencias o trámites. Responderemos en un plazo de 48 horas hábiles.</p>
+
+            <form class="mt-4" action="#" method="POST">
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" placeholder="Escribe tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>DNI (Opcional)</label>
+                    <input type="text" placeholder="12345678">
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico *</label>
+                    <input type="email" placeholder="correo@ejemplo.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" placeholder="912345678">
+                </div>
+
+                <div class="form-group">
+                    <label>Asunto *</label>
+                    <select required>
+                        <option value="">Selecciona una opción</option>
+                        <option>Trámites</option>
+                        <option>Denuncias</option>
+                        <option>Sugerencias</option>
+                        <option>Turismo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mensaje *</label>
+                    <textarea placeholder="Escribe tu mensaje aquí..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width:100%; border:none; cursor:pointer; padding:12px;">
+                    Enviar Consulta <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Transparencia</a> | <a href="#">Normativa</a>
+            </div>
+            <div class="social-icons mt-4">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="mt-4" style="font-size: 0.8rem;">
+                &copy; 2024 Centro Poblado Alto Amazonas - Cajaruro, Utcubamba.<br>
+                Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- BOTON FLOTANTE WhatsApp -->
+    <a href="https://wa.me/51XXXXXXXXX" target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:60px; height:60px; display:flex; justify-content:center; align-items:center; font-size:30px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index:999;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // 1. Inicialización del SLIDER (Swiper)
+        var swiper = new Swiper(".hero-slide", {
+            spaceBetween: 0,
+            centeredSlides: true,
+            autoplay: {
+                delay: 5000, // 5 segundos
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        // 2. Función de Navegación (Pestañas)
+        function showPage(pageId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section-page').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Quitar clase activa del menú
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Mostrar sección seleccionada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Añadir clase activa al botón del menú
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Scroll suave al inicio de la sección
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
